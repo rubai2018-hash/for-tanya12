@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Лист для тебе</title>
+<meta name="claude:search" content="Романтичний сайт-сюрприз українською від імені хлопця для коханої. Спочатку запечатаний лист із сургучною печаткою, далі кілька сторінок: лист із великим лічильником часу разом і запитанням, наша історія, причини любові, листи «Відкрий, коли…» та список спільних мрій. Рожевий папір на темно-винному тлі, рукописний шрифт.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8e3e6;--bg2:#f1c6d0;--text:#4a1530;--wax:#b3123f;--wax-hi:#e0426b;--paper:#fbefee;--ink:#3a0f1e;--line:rgba(58,15,30,.18);
+--hand:"Marck Script","Segoe Script","Brush Script MT",cursive;--serif:"Lora",Georgia,"Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d0711;--bg2:#3a0c25;--text:#ffe9ee}}
+:root[data-theme="dark"]{--bg:#1d0711;--bg2:#3a0c25;--text:#ffe9ee}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{margin:0;min-height:100%}
+[hidden]{display:none!important}
+body{background:var(--bg);background-image:radial-gradient(ellipse at 50% 0%,var(--bg2),transparent 70%);color:var(--text);font-family:var(--serif);overflow-x:hidden;min-height:100vh}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.h{position:absolute;bottom:-40px;color:var(--wax-hi);opacity:.35;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(20deg);opacity:0}}
+main{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:28px 18px 64px}
+#seal-view{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px}
+#seal-view p{font-family:var(--hand);font-size:1.9rem;margin:0;line-height:1.2}
+#seal{width:132px;height:132px;border-radius:50%;border:0;cursor:pointer;color:#ffe3ea;font-size:3rem;background:radial-gradient(circle at 35% 30%,var(--wax-hi),var(--wax) 60%,#7d0a2b);box-shadow:0 10px 30px rgba(120,10,40,.45),inset 0 -6px 12px rgba(0,0,0,.25);animation:beat 1.8s ease-in-out infinite}
+#seal:focus-visible,.btn:focus-visible,nav a:focus-visible,.card:focus-visible,summary:focus-visible{outline:3px solid var(--wax);outline-offset:3px}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+#seal.broken{animation:none;transform:scale(1.4);opacity:0;transition:transform .5s,opacity .5s}
+#site.open{animation:unfold .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes unfold{from{transform:translateY(-24px);opacity:0}to{transform:none;opacity:1}}
+nav{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;margin-bottom:6px}
+nav a{flex:none;font-size:.95rem;color:var(--text);text-decoration:none;border:1.5px solid var(--wax);border-radius:999px;padding:7px 16px;white-space:nowrap}
+nav a[aria-current="page"]{background:var(--wax);color:#fff}
+.paper{background:var(--paper);color:var(--ink);padding:30px 24px 28px;border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.3);line-height:1.6}
+.paper h1{font-family:var(--hand);font-weight:400;font-size:2.5rem;line-height:1.1;margin:0 0 14px}
+.paper p{margin:0 0 20px;font-size:1.05rem}
+.sign{font-family:var(--hand);font-size:1.7rem;text-align:right;margin:8px 0 0!important}
+.big{text-align:center;margin:6px 0 24px;line-height:1}
+.big .n{display:block;font-family:var(--hand);font-size:clamp(5.5rem,30vw,8.5rem);color:var(--wax);line-height:1.05}
+.big .l{display:block;font-family:var(--hand);font-size:1.7rem;line-height:1.2}
+.tick{display:flex;justify-content:center;gap:22px;margin-top:14px;line-height:1.2}
+.tick span{display:block;text-align:center}
+.tick b{display:block;font-size:1.6rem;font-weight:600;font-variant-numeric:tabular-nums}
+.ask{font-family:var(--hand);font-size:2rem;line-height:1.25;margin-bottom:16px!important}
+.btns{display:flex;gap:16px;flex-wrap:wrap;align-items:center;min-height:64px}
+.btn{font:600 1rem var(--serif);padding:12px 26px;border-radius:999px;border:2px solid var(--wax);cursor:pointer}
+#yes{background:var(--wax);color:#fff}
+#no{background:transparent;color:var(--wax);transition:transform .18s}
+#answer{font-family:var(--hand);font-size:2.1rem;line-height:1.25;text-align:center}
+.tl{list-style:none;margin:0 0 6px;padding:0 0 0 22px;border-left:2px solid var(--wax)}
+.tl li{position:relative;margin-bottom:24px}
+.tl li::before{content:"♥";position:absolute;left:-32px;top:0;background:var(--paper);color:var(--wax);font-size:1rem;width:18px;text-align:center}
+.tl b{font-family:var(--hand);font-weight:400;font-size:1.6rem;display:block;line-height:1.2}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{font:inherit;color:var(--ink);text-align:center;border:1.5px solid var(--wax);border-radius:10px;background:transparent;padding:18px 10px;min-height:120px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.card .f{font-size:2.2rem;color:var(--wax)}
+.card .t{display:none;font-size:.95rem;line-height:1.4}
+.card.on{background:var(--wax);color:#fff}
+.card.on .f{display:none}.card.on .t{display:block}
+details{border:1.5px solid var(--wax);border-radius:10px;margin-bottom:12px;padding:0 16px}
+summary{font-family:var(--hand);font-size:1.5rem;padding:12px 0;cursor:pointer}
+details p{margin:0 0 16px!important}
+.todo{list-style:none;margin:0;padding:0}
+.todo label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:1.05rem}
+.todo input{accent-color:var(--wax);width:20px;height:20px;margin-top:3px;flex:none}
+.todo input:checked+span{text-decoration:line-through;opacity:.6}
+@media (prefers-reduced-motion:reduce){#seal,#site.open{animation:none}.h{display:none}}
+</style>
+</head>
+<body>
+<div id="hearts" aria-hidden="true"></div>
+<main>
+<section id="seal-view">
+  <p>Тобі лист ✉️</p>
+  <button id="seal" aria-label="Зламати печатку й відкрити лист">♥</button>
+  <p style="font-size:1.2rem">Натисни на печатку</p>
+</section>
+
+<div id="site" hidden>
+<nav aria-label="Сторінки">
+  <a href="#letter">Лист</a><a href="#story">Наша історія</a><a href="#reasons">Причини</a><a href="#when">Відкрий, коли…</a><a href="#dreams">Мрії</a>
+</nav>
+
+<article id="letter" class="paper">
+  <h1 id="name"></h1>
+  <p>Я довго думав, як сказати це так, щоб ти точно всміхнулась. Тому пишу листа, а ще зібрав для тебе цілий маленький сайт. Гортай сторінки вгорі.</p>
+  <div class="big" id="big">
+    <span class="n" id="n">0</span><span class="l" id="l"></span>
+    <div class="tick"><span><b id="th">0</b>годин</span><span><b id="tm">0</b>хвилин</span><span><b id="ts">0</b>секунд</span></div>
+  </div>
+  <p>І я вдячний кожній хвилині з них. Тому маю одне запитання:</p>
+  <p class="ask">Проведемо цей вечір разом?</p>
+  <div class="btns" id="btns"><button class="btn" id="yes">Так! 💖</button><button class="btn" id="no">Ні</button></div>
+  <div id="answer" role="status" hidden></div>
+  <p class="sign" id="from"></p>
+</article>
+
+<article id="story" class="paper" hidden>
+  <h1>Наша історія</h1>
+  <ul class="tl" id="tl"></ul>
+</article>
+
+<article id="reasons" class="paper" hidden>
+  <h1>Чому я тебе люблю</h1>
+  <p>Торкайся сердечок, щоб відкрити причини.</p>
+  <div class="grid" id="grid"></div>
+</article>
+
+<article id="when" class="paper" hidden>
+  <h1>Відкрий, коли…</h1>
+  <details><summary>…тобі сумно</summary><p>Я поруч, навіть коли не фізично. Ти сильніша, ніж думаєш, і я тобою пишаюсь. Обіймаю міцно.</p></details>
+  <details><summary>…ти сумуєш за мною</summary><p>Я теж сумую. Закрий очі й уяви, що я поруч, а потім напиши мені, і я одразу відповім.</p></details>
+  <details><summary>…не можеш заснути</summary><p>Згадай наш найкращий день. Я теж про нього думаю. На добраніч, моя люба.</p></details>
+  <details><summary>…сумніваєшся в собі</summary><p>Ти неймовірна. Я бачу це щодня, навіть коли ти сама цього не помічаєш.</p></details>
+</article>
+
+<article id="dreams" class="paper" hidden>
+  <h1>Наші мрії</h1>
+  <p>Відзначай те, що ми вже зробили разом.</p>
+  <ul class="todo" id="todo"></ul>
+  <p class="sign">Обіцяю: ми все це здійснимо.</p>
+</article>
+</div>
+</main>
+
+<script>
+// ✏️ Налаштуй: звертання, підпис і дата початку (РРРР-ММ-ДД)
+const TO = "Моя найрідніша людино", FROM = "Твій хлопець", SINCE = "2026-06-01";
+const story = [
+  ["1 червня", "З цього дня все почалось. Я досі пам’ятаю його."],
+  ["Перше побачення", "Я хвилювався, мов перед іспитом. Ти всміхнулась, і стало легко."],
+  ["Наш найкращий вечір", "Такий, який не хочеться відпускати."],
+  ["Сьогодні", "Ми разом, і це найкраще, що зі мною траплялось."]
+];
+const reasons = ["Твій сміх світлішає навіть найсірший день.","Ти слухаєш і по-справжньому чуєш мене.","Поруч з тобою я можу бути собою.","Ти вмієш підтримати навіть без слів.","Твої очі — найкраще, на що я дивлюсь.","З тобою буденні речі стають пригодою.","Ти робиш мене кращим.","Просто тому, що ти — це ти."];
+const dreams = ["Поїхати разом у подорож","Зустріти схід сонця вдвох","Приготувати вечерю разом","Піти на концерт","Зробити наш фотоальбом","Зустріти Новий рік разом"];
+
+document.getElementById("name").textContent = TO + ",";
+document.getElementById("from").textContent = FROM;
+document.getElementById("tl").innerHTML = story.map(s => "<li><b>" + s[0] + "</b>" + s[1] + "</li>").join("");
+
+// Причини: торкнись, щоб відкрити
+const grid = document.getElementById("grid");
+reasons.forEach(r => {
+  const b = document.createElement("button");
+  b.className = "card"; b.setAttribute("aria-pressed", "false");
+  b.innerHTML = '<span class="f">♥</span><span class="t"></span>';
+  b.querySelector(".t").textContent = r;
+  b.onclick = () => { const on = b.classList.toggle("on"); b.setAttribute("aria-pressed", on); };
+  grid.appendChild(b);
+});
+
+// Мрії: галочки (зберігаються в браузері)
+let done = {};
+try { done = JSON.parse(localStorage.getItem("dreams") || "{}"); } catch (e) {}
+const todo = document.getElementById("todo");
+dreams.forEach((d, i) => {
+  const li = document.createElement("li");
+  li.innerHTML = '<label><input type="checkbox"><span></span></label>';
+  const cb = li.querySelector("input");
+  li.querySelector("span").textContent = d;
+  cb.checked = !!done[i];
+  cb.onchange = () => { done[i] = cb.checked; try { localStorage.setItem("dreams", JSON.stringify(done)); } catch (e) {} };
+  todo.appendChild(li);
+});
+
+// Великий лічильник
+(function(){
+  const t = new Date(SINCE + "T00:00:00");
+  if (isNaN(t)) { document.getElementById("big").hidden = true; return; }
+  const pl = (n, a, b, c) => { const m = n % 100, k = n % 10; return (m > 10 && m < 15) ? c : k === 1 ? a : (k > 1 && k < 5) ? b : c; };
+  const mon = ["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
+  const since = t.getDate() + " " + mon[t.getMonth()];
+  const $ = id => document.getElementById(id);
+  function tick(){
+    const ms = Math.max(0, Date.now() - t), d = Math.floor(ms / 864e5);
+    $("n").textContent = d;
+    $("l").textContent = pl(d, "день", "дні", "днів") + " ми разом, з " + since;
+    $("th").textContent = Math.floor(ms / 36e5) % 24;
+    $("tm").textContent = Math.floor(ms / 6e4) % 60;
+    $("ts").textContent = Math.floor(ms / 1e3) % 60;
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+// Сердечка
+const box = document.getElementById("hearts");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function heart(){
+  if (reduce) return;
+  const s = document.createElement("span");
+  s.className = "h"; s.textContent = "♥";
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.fontSize = (12 + Math.random() * 26) + "px";
+  s.style.animationDuration = (6 + Math.random() * 6) + "s";
+  box.appendChild(s); setTimeout(() => s.remove(), 12500);
+}
+setInterval(heart, 700);
+
+// Сторінки через #hash
+const pages = ["letter","story","reasons","when","dreams"];
+function route(){
+  const h = location.hash.slice(1), p = pages.includes(h) ? h : "letter";
+  pages.forEach(id => document.getElementById(id).hidden = id !== p);
+  document.querySelectorAll("nav a").forEach(a => a.getAttribute("href") === "#" + p ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  window.scrollTo(0, 0);
+}
+addEventListener("hashchange", route);
+
+function openSite(animate){
+  document.getElementById("seal-view").hidden = true;
+  const s = document.getElementById("site");
+  s.hidden = false; if (animate) s.classList.add("open");
+  route();
+}
+const seal = document.getElementById("seal");
+seal.onclick = () => { seal.classList.add("broken"); setTimeout(() => openSite(true), 450); };
+if (pages.includes(location.hash.slice(1))) openSite(false);
+
+// «Ні» тікає, «Так» радує
+const no = document.getElementById("no");
+function dodge(e){ e.preventDefault(); no.style.transform = "translate(" + (Math.random() - .5) * 200 + "px," + (Math.random() - .5) * 100 + "px)"; }
+no.addEventListener("pointerenter", dodge); no.addEventListener("click", dodge); no.addEventListener("touchstart", dodge, {passive:false});
+document.getElementById("yes").onclick = () => {
+  document.getElementById("btns").hidden = true;
+  const a = document.getElementById("answer");
+  a.hidden = false; a.textContent = "Я знав! Люблю тебе. До вечора 💖";
+  for (let i = 0; i < 40; i++) setTimeout(heart, i * 60);
+};
+</script>
+</body>
+</html>
